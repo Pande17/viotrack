@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Surat - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Daftar Surat - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -31,10 +31,6 @@
                         <p class="text-[13px] text-gray-500 mt-1 font-medium">Rekapitulasi surat-surat yang telah
                             dicetak</p>
                     </div>
-                    <a href="cetak-surat.html"
-                        class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
-                        <i class="fas fa-plus"></i> Buat Surat Baru
-                    </a>
                 </div>
 
                 <!-- Filters & Search -->
@@ -74,7 +70,6 @@
                                     <th class="py-5 px-6 font-black">Nomor Surat</th>
                                     <th class="py-5 px-6 font-black">Jenis Surat</th>
                                     <th class="py-5 px-6 font-black">Siswa Target</th>
-                                    <th class="py-5 px-6 font-black text-center w-[130px]">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tableBody" class="divide-y divide-gray-50 text-[13px] font-bold">
@@ -198,13 +193,6 @@
                                 <p class="text-gray-900">${s.nama_siswa}</p>
                                 <p class="text-[11px] text-gray-400 font-bold uppercase tracking-widest">NIS: ${s.nis}</p>
                             </div>
-                        </div>
-                    </td>
-                    <td class="py-5 px-6">
-                        <div class="flex items-center justify-center gap-2">
-                            <button onclick="window.printSurat(${s.id})" title="Cetak Ulang / Download" class="w-full py-2.5 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors shadow-sm shadow-emerald-200/20">
-                                <i class="fas fa-print mr-2"></i> Cetak Ulang
-                            </button>
                         </div>
                     </td>
                 </tr>

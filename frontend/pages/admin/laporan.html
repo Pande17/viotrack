@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rekapitulasi Pelanggaran - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Rekapitulasi Pelanggaran - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -42,37 +42,58 @@
             .no-print {
                 display: none !important;
             }
+
             body {
                 background: white;
             }
+
             main {
                 overflow: visible !important;
                 height: auto !important;
             }
+
             .flex-1 {
                 overflow: visible !important;
             }
-            #sidebar-container, #header-container, #sidebar, header {
+
+            #sidebar-container,
+            #header-container,
+            #sidebar,
+            header {
                 display: none !important;
             }
+
             .max-w-7xl {
                 max-width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
             }
+
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
             }
-            th, td {
+
+            th,
+            td {
                 border: 1px solid #e2e8f0 !important;
                 white-space: normal !important;
             }
-            .bg-emerald-50, .bg-blue-50, .bg-amber-50, .bg-orange-50, .bg-red-50 {
+
+            .bg-emerald-50,
+            .bg-blue-50,
+            .bg-amber-50,
+            .bg-orange-50,
+            .bg-red-50 {
                 background-color: transparent !important;
                 border: none !important;
             }
-            .text-emerald-700, .text-blue-700, .text-amber-600, .text-orange-600, .text-red-600 {
+
+            .text-emerald-700,
+            .text-blue-700,
+            .text-amber-600,
+            .text-orange-600,
+            .text-red-600 {
                 color: black !important;
             }
         }
@@ -88,7 +109,7 @@
 
         <div class="flex-1 overflow-y-auto p-8 relative">
             <div
-                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10 no-print">
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none -z-10 no-print">
             </div>
 
             <div class="max-w-7xl mx-auto space-y-8">
@@ -96,11 +117,12 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-3xl font-black text-gray-900 tracking-tight">Rekapitulasi Pelanggaran</h2>
-                        <p class="text-[13px] text-gray-500 mt-1 font-medium">Laporan data pelanggaran siswa dan statistik poin</p>
+                        <p class="text-[13px] text-gray-500 mt-1 font-medium">Laporan data pelanggaran siswa dan
+                            statistik poin</p>
                     </div>
                     <div class="flex gap-2 no-print">
                         <button onclick="window.print()"
-                            class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
+                            class="bg-[#1e3a8a] hover:bg-[#1e40af] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
                             <i class="fas fa-print"></i> Cetak Laporan
                         </button>
                     </div>
@@ -211,7 +233,7 @@
                             <!-- 5. Range Tanggal -->
                             <div class="relative filter-dropdown group" data-type="single" id="date_range_dropdown">
                                 <div
-                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-emerald-500 hover:text-emerald-600 transition-all dropdown-toggle shadow-sm w-[160px] overflow-hidden">
+                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-blue-500 hover:text-blue-600 transition-all dropdown-toggle shadow-sm w-[160px] overflow-hidden">
                                     <i class="fas fa-calendar-days text-[11px] shrink-0"></i>
                                     <span id="date_range_label" class="truncate flex-1 min-w-0">Rentang Tgl</span>
                                     <i
@@ -226,14 +248,14 @@
                                             <label class="text-[11px] font-bold text-gray-500 mb-1 block">Dari
                                                 Tanggal</label>
                                             <input type="date" id="date_start"
-                                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-[13px] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all bg-gray-50"
+                                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-[13px] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all bg-gray-50"
                                                 onchange="onDateRangeChange()">
                                         </div>
                                         <div>
                                             <label class="text-[11px] font-bold text-gray-500 mb-1 block">Sampai
                                                 Tanggal</label>
                                             <input type="date" id="date_end"
-                                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-[13px] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all bg-gray-50"
+                                                class="w-full px-3 py-2 border border-gray-200 rounded-lg text-[13px] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all bg-gray-50"
                                                 onchange="onDateRangeChange()">
                                         </div>
                                         <button onclick="clearDateRange()"
@@ -259,21 +281,29 @@
                 </div>
 
                 <!-- Summary Stats (For Report) -->
-                <div class="flex flex-row gap-4 no-print" id="summaryStats">
-                    <div class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Kasus</span>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 no-print" id="summaryStats">
+                    <div
+                        class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total
+                            Kasus</span>
                         <h4 class="text-2xl font-black text-gray-900" id="stat_total_kasus">0</h4>
                     </div>
-                    <div class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Poin</span>
+                    <div
+                        class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total
+                            Poin</span>
                         <h4 class="text-2xl font-black text-amber-600" id="stat_total_poin">0</h4>
                     </div>
-                    <div class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Siswa Terlibat</span>
+                    <div
+                        class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Siswa
+                            Terlibat</span>
                         <h4 class="text-2xl font-black text-blue-600" id="stat_total_siswa">0</h4>
                     </div>
-                    <div class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
-                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Kategori Unik</span>
+                    <div
+                        class="flex-1 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm flex flex-col items-center text-center">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Kategori
+                            Unik</span>
                         <h4 class="text-2xl font-black text-purple-600" id="stat_total_jenis">0</h4>
                     </div>
                 </div>
@@ -298,7 +328,7 @@
                             <tbody id="tableBody" class="divide-y divide-gray-50">
                                 <tr>
                                     <td colspan="7" class="py-12 text-center text-gray-400">
-                                        <i class="fas fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
+                                        <i class="fas fa-spinner fa-spin text-3xl mb-3 text-blue-600"></i>
                                         <p class="text-sm font-medium">Memuat data rekapitulasi...</p>
                                     </td>
                                 </tr>
@@ -434,7 +464,7 @@
             const container = document.getElementById('activeFilterTags');
             const resetBtn = document.getElementById('resetBtn');
             const tags = [];
-            
+
             const selTingkat = Array.from(document.querySelectorAll('.filter-angkatan-cb:checked')).map(c => c.value);
 
             selKelas.forEach(v => tags.push({ label: `Kelas: ${v}`, clear: () => { document.querySelector(`.filter-kelas-cb[value="${v}"]`).checked = false; applyFilters(); } }));
@@ -463,12 +493,57 @@
 
         window.setSortDate = (order) => {
             sortDate = order;
-            document.getElementById('sort_date_label').innerHTML = order === 'newest' ? '<i class="fas fa-arrow-down-wide-short mr-1.5"></i>Terbaru' : '<i class="fas fa-arrow-up-wide-short mr-1.5"></i>Terlama';
+            const label = document.getElementById('sort_date_label');
+            if (order === 'newest') {
+                label.innerHTML = '<i class="fas fa-arrow-down-wide-short mr-1.5 text-[11px]"></i>Terbaru';
+            } else {
+                label.innerHTML = '<i class="fas fa-arrow-up-wide-short mr-1.5 text-[11px]"></i>Terlama';
+            }
+
+            // UI Feedback inside dropdown
+            document.querySelectorAll('.sort-date-opt').forEach(opt => {
+                opt.classList.remove('bg-purple-50', 'text-purple-600');
+                opt.classList.add('text-gray-700');
+            });
+            document.querySelectorAll('.sort-date-opt .fa-check').forEach(check => check.style.display = 'none');
+
+            const activeOpt = document.getElementById(`sort_date_${order}`);
+            if (activeOpt) {
+                activeOpt.classList.add('bg-purple-50', 'text-purple-600');
+                activeOpt.classList.remove('text-gray-700');
+                const check = activeOpt.querySelector('.fa-check');
+                if (check) check.style.display = 'block';
+            }
+
             applyFilters();
         };
 
         window.setSortPoin = (order) => {
             sortPoin = order;
+            const label = document.getElementById('sort_poin_label');
+            if (order === 'none') {
+                label.innerHTML = '<i class="fas fa-star mr-1.5 text-[11px]"></i>Semua Poin';
+            } else if (order === 'asc') {
+                label.innerHTML = '<i class="fas fa-arrow-up-short-wide mr-1.5 text-[11px]"></i>Terendah';
+            } else {
+                label.innerHTML = '<i class="fas fa-arrow-down-short-wide mr-1.5 text-[11px]"></i>Tertinggi';
+            }
+
+            // UI Feedback inside dropdown
+            document.querySelectorAll('.sort-poin-opt').forEach(opt => {
+                opt.classList.remove('bg-amber-50', 'text-amber-600');
+                opt.classList.add('text-gray-700');
+            });
+            document.querySelectorAll('.sort-poin-opt .fa-check').forEach(check => check.style.display = 'none');
+
+            const activeOpt = document.getElementById(`sort_poin_${order}`);
+            if (activeOpt) {
+                activeOpt.classList.add('bg-amber-50', 'text-amber-600');
+                activeOpt.classList.remove('text-gray-700');
+                const check = activeOpt.querySelector('.fa-check');
+                if (check) check.style.display = 'block';
+            }
+
             applyFilters();
         };
 
@@ -481,7 +556,7 @@
                     dataKelas = res.data || [];
                     const container = document.getElementById('filter_kelas_options');
                     const tingkats = [...new Set(dataKelas.map(k => k.tingkat || 'Lainnya'))].sort();
-                    
+
                     container.innerHTML = tingkats.map(t => `
                         <div class="px-4 py-2 bg-gray-50/50 border-y border-gray-100 flex items-center gap-2">
                             <input type="checkbox" class="filter-angkatan-cb w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" value="${t}" onchange="toggleAngkatan('${t}', this.checked)">
@@ -511,18 +586,40 @@
             document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
                 const btn = dropdown.querySelector('.dropdown-toggle');
                 const menu = dropdown.querySelector('.dropdown-menu');
+
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const isHidden = menu.classList.contains('hidden');
-                    document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.add('hidden', 'opacity-0', '-translate-y-2'));
+
+                    // Close all other menus
+                    document.querySelectorAll('.dropdown-menu').forEach(m => {
+                        if (m !== menu) {
+                            m.classList.add('hidden', 'opacity-0', '-translate-y-2');
+                            m.parentElement.querySelector('.dropdown-icon')?.classList.remove('rotate-180');
+                        }
+                    });
+
                     if (isHidden) {
                         menu.classList.remove('hidden');
+                        btn.querySelector('.dropdown-icon').classList.add('rotate-180');
                         setTimeout(() => menu.classList.remove('opacity-0', '-translate-y-2'), 10);
+                    } else {
+                        menu.classList.add('hidden', 'opacity-0', '-translate-y-2');
+                        btn.querySelector('.dropdown-icon').classList.remove('rotate-180');
                     }
                 });
+
+                // Prevent closure when clicking inside the menu
+                menu.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
             });
+
             document.addEventListener('click', () => {
-                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.add('hidden', 'opacity-0', '-translate-y-2'));
+                document.querySelectorAll('.dropdown-menu').forEach(m => {
+                    m.classList.add('hidden', 'opacity-0', '-translate-y-2');
+                    m.parentElement.querySelector('.dropdown-icon')?.classList.remove('rotate-180');
+                });
             });
         }
 

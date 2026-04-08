@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Siswa - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Data Siswa - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <!-- Tailwind CSS Output -->
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 
         <div class="flex-1 overflow-y-auto p-8 relative">
             <div
-                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10">
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none -z-10">
             </div>
 
             <div class="max-w-7xl mx-auto space-y-8">
@@ -33,7 +33,7 @@
                         <!-- <p class="text-gray-500 mt-1">Kelola informasi siswa, kelas, dan jurusan secara mudah.</p> -->
                     </div>
                     <button onclick="window.openModal('add')"
-                        class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
+                        class="bg-[#1e3a8a] hover:bg-[#1e40af] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
                         <i class="fas fa-plus"></i> Tambah Siswa Baru
                     </button>
                 </div>
@@ -73,40 +73,20 @@
                                 </div>
                             </div>
 
-                            <!-- Kelas Dropdown -->
-                            <div class="relative filter-dropdown group" data-type="multi">
+                            <!-- Filter Kelas (Angkatan + Kelas digabung) -->
+                            <div class="relative filter-dropdown group" data-type="multi" id="filter_kelas_dropdown">
                                 <div
-                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-4 justify-between items-center text-[13px] font-bold text-gray-600 hover:border-blue-500 hover:text-blue-600 transition-all dropdown-toggle shadow-sm w-[170px]">
-                                    <span>Angkatan Kelas</span>
+                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-blue-500 hover:text-blue-600 transition-all dropdown-toggle shadow-sm w-[190px]">
+                                    <span id="filter_kelas_label"><i class="fas fa-school mr-1.5 text-[11px]"></i>Semua
+                                        Kelas</span>
                                     <i
-                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon"></i>
+                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
                                 </div>
-                                <div
-                                    class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-48 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
+                                <div class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-64 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200 max-h-72 overflow-y-auto"
+                                    id="filter_kelas_options">
                                     <div
                                         class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
-                                        FILTER ANGKATAN KELAS</div>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="X"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas X</span>
-                                    </label>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="XI"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas XI</span>
-                                    </label>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="XII"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas XII</span>
-                                    </label>
+                                        FILTER ANGKATAN & KELAS</div>
                                 </div>
                             </div>
 
@@ -169,7 +149,7 @@
                         <tbody id="siswaTableBody" class="divide-y divide-gray-50">
                             <tr>
                                 <td colspan="7" class="py-12 text-center text-gray-400">
-                                    <i class="fas fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
+                                    <i class="fas fa-spinner fa-spin text-3xl mb-3 text-blue-600"></i>
                                     <p class="text-sm font-medium">Memuat data siswa...</p>
                                 </td>
                             </tr>
@@ -178,8 +158,6 @@
                 </div>
             </div>
         </div>
-
-        <div id="footer-container"></div>
         </div>
     </main>
 
@@ -194,7 +172,7 @@
             <div
                 class="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-10 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
+                    <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                         <i class="fas fa-user-graduate text-lg"></i>
                     </div>
                     <div>
@@ -219,14 +197,14 @@
                             <label
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">NIS</label>
                             <input type="number" id="form_nis" placeholder="Nomor Induk Siswa" required
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                         <div>
                             <label
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Nama
                                 Lengkap</label>
                             <input type="text" id="form_nama" placeholder="Masukkan nama siswa" required
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -236,7 +214,7 @@
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">No.
                                 Telepon Siswa</label>
                             <input type="text" id="form_telepon" placeholder="08xxxxxxxxxxx"
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                         <div>
                             <label
@@ -244,18 +222,18 @@
                             <div class="relative custom-dropdown group" style="z-index: 10;" tabindex="0"
                                 id="dropdown_status">
                                 <div
-                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-emerald-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-700">
+                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-blue-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-700">
                                     <span class="selected-text">Aktif</span>
                                     <i
                                         class="fas fa-chevron-down text-[10px] text-gray-400 pointer-events-none transition-transform duration-200 dropdown-icon"></i>
                                 </div>
                                 <div
                                     class="dropdown-options hidden absolute z-51 left-0 right-0 top-full mt-2 py-2 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 -translate-y-2 transition-all duration-200">
-                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                         data-value="Aktif">Aktif</div>
-                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                         data-value="Non-Aktif">Non-Aktif</div>
-                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                         data-value="Lulus">Lulus</div>
                                 </div>
                                 <input type="hidden" id="form_status" required value="Aktif">
@@ -268,16 +246,16 @@
                             <div class="relative custom-dropdown group" style="z-index: 10;" tabindex="0"
                                 id="dropdown_jk">
                                 <div
-                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-emerald-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
+                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-blue-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
                                     <span class="selected-text">Pilih Gender</span>
                                     <i
                                         class="fas fa-chevron-down text-[10px] text-gray-400 pointer-events-none transition-transform duration-200 dropdown-icon"></i>
                                 </div>
                                 <div
                                     class="dropdown-options hidden absolute z-50 left-0 right-0 top-full mt-2 py-2 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 -translate-y-2 transition-all duration-200">
-                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                         data-value="L">Laki-Laki</div>
-                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                    <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                         data-value="P">Perempuan</div>
                                 </div>
                                 <input type="hidden" id="form_jk" required name="jenis_kelamin" value="">
@@ -292,7 +270,7 @@
                             <div class="relative custom-dropdown group" style="z-index: 10;" tabindex="0"
                                 id="dropdown_jurusan">
                                 <div
-                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-emerald-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
+                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-blue-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
                                     <span class="selected-text">Pilih Jurusan</span>
                                     <i
                                         class="fas fa-chevron-down text-[10px] text-gray-400 pointer-events-none transition-transform duration-200 dropdown-icon"></i>
@@ -309,7 +287,7 @@
                             <div class="relative custom-dropdown group pointer-events-none opacity-50"
                                 style="z-index: 10;" tabindex="0" id="dropdown_kelas">
                                 <div
-                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-emerald-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
+                                    class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-blue-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-400">
                                     <span class="selected-text">Pilih Jurusan Dulu</span>
                                     <i
                                         class="fas fa-chevron-down text-[10px] text-gray-400 pointer-events-none transition-transform duration-200 dropdown-icon"></i>
@@ -325,7 +303,7 @@
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tempat
                                 Lahir</label>
                             <input type="text" id="form_tempat_lahir" placeholder="Contoh: Denpasar"
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -335,14 +313,14 @@
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tanggal
                                 Lahir</label>
                             <input type="date" id="form_tanggal_lahir"
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                         <div>
                             <label
                                 class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Email
                                 Utama (Opsional)</label>
                             <input type="email" id="form_email" placeholder="email@sekolah.com"
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -350,7 +328,7 @@
                         <label
                             class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Alamat</label>
                         <input type="text" id="form_alamat" placeholder="Alamat lengkap tempat tinggal"
-                            class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                            class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                     </div>
 
                     <!-- Section: Data Orang Tua / Wali -->
@@ -364,7 +342,7 @@
                                     class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Nama
                                     Ortu/Wali</label>
                                 <input type="text" id="form_ortu_nama" placeholder="Nama Orang Tua atau Wali"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                             <div>
                                 <label
@@ -372,18 +350,18 @@
                                 <div class="relative custom-dropdown group" style="z-index: 10;" tabindex="0"
                                     id="dropdown_ortu_hubungan">
                                     <div
-                                        class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-emerald-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-700">
+                                        class="dropdown-selected cursor-pointer w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center transition-all focus:ring-2 focus:ring-blue-500/20 group-focus:ring-2 text-[13px] font-bold text-gray-700">
                                         <span class="selected-text">Pilih Hubungan</span>
                                         <i
                                             class="fas fa-chevron-down text-[10px] text-gray-400 pointer-events-none transition-transform duration-200 dropdown-icon"></i>
                                     </div>
                                     <div
                                         class="dropdown-options hidden absolute z-50 left-0 right-0 top-full mt-2 py-2 bg-white border border-gray-100 shadow-xl rounded-xl opacity-0 -translate-y-2 transition-all duration-200">
-                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                             data-value="Ayah">Ayah</div>
-                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                             data-value="Ibu">Ibu</div>
-                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors"
+                                        <div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700  hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"
                                             data-value="Wali">Wali</div>
                                     </div>
                                     <input type="hidden" id="form_ortu_hubungan" value="">
@@ -394,15 +372,17 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                             <div>
                                 <label
-                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tempat Lahir Ortu</label>
+                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tempat
+                                    Lahir Ortu</label>
                                 <input type="text" id="form_ortu_tempat_lahir" placeholder="Contoh: Denpasar"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                             <div>
                                 <label
-                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tanggal Lahir Ortu</label>
+                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Tanggal
+                                    Lahir Ortu</label>
                                 <input type="date" id="form_ortu_tanggal_lahir"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700">
                             </div>
                         </div>
 
@@ -412,13 +392,13 @@
                                     class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">No.
                                     Telepon</label>
                                 <input type="text" id="form_ortu_telepon" placeholder="08xxxxxxxxxxx"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                             <div>
                                 <label
                                     class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Pekerjaan</label>
                                 <input type="text" id="form_ortu_pekerjaan" placeholder="Pekerjaan"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                         </div>
 
@@ -428,7 +408,7 @@
                                 Ortu/Wali</label>
                             <input type="text" id="form_ortu_alamat"
                                 placeholder="Alamat lengkap tempat tinggal orang tua/wali"
-                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -442,13 +422,13 @@
                                     class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Username
                                     Login</label>
                                 <input type="text" id="form_username" placeholder="Username"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                             <div>
                                 <label
                                     class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 ml-1">Password</label>
                                 <input type="password" id="form_password" placeholder="Kosongkan jika tidak diubah"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                             </div>
                         </div>
                     </div>
@@ -463,7 +443,7 @@
                 <button type="button" onclick="closeModal()"
                     class="px-6 py-2.5 font-black text-gray-400 hover:text-gray-600 rounded-xl transition-all text-xs">Batal</button>
                 <button type="submit" form="siswaForm"
-                    class="w-full sm:w-auto px-8 py-3.5 font-black text-white bg-[#054030] hover:bg-[#0a6148] rounded-2xl transition-all text-xs uppercase tracking-widest shadow-xl shadow-emerald-900/20 active:scale-95">Simpan
+                    class="w-full sm:w-auto px-8 py-3.5 font-black text-white bg-[#1e3a8a] hover:bg-[#1e40af] rounded-2xl transition-all text-xs uppercase tracking-widest shadow-xl shadow-blue-900/20 active:scale-95">Simpan
                     Data</button>
             </div>
         </div>
@@ -502,7 +482,7 @@
     <!-- Toast Notification -->
     <div id="toastNotification"
         class="fixed top-6 right-6 hidden items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl shadow-xl transform transition-all duration-300 translate-x-full opacity-0"
-        style="z-index: 10000; min-w: 300px;">
+        style="z-index: 10000; min-width: 300px;">
         <div id="toastIconContainer" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
             <i id="toastIcon" class="fas fa-check text-lg"></i>
         </div>
@@ -571,49 +551,44 @@
         }
 
         window.applyFilters = function () {
-            const kCb = document.querySelectorAll('.filter-kelas-cb:checked');
-            const jCb = document.querySelectorAll('.filter-jk-cb:checked');
-            let selK = Array.from(kCb).map(c => c.value);
-            let selJ = Array.from(jCb).map(c => c.value);
+            const searchInput = document.getElementById('searchInput');
+            let keyword = searchInput ? searchInput.value.toLowerCase() : '';
 
-            const numKelasChecked = selK.length;
-            const kelasToggle = document.querySelector('.filter-kelas-cb').closest('.filter-dropdown').querySelector('.dropdown-toggle');
-            if (numKelasChecked > 0) kelasToggle.classList.add('border-blue-500', 'text-blue-600');
-            else kelasToggle.classList.remove('border-blue-500', 'text-blue-600');
+            const selKelas = Array.from(document.querySelectorAll('.filter-kelas-cb:checked')).map(c => c.value);
+            const selTingkat = Array.from(document.querySelectorAll('.filter-angkatan-cb:checked')).map(c => c.value);
+            const selJK = Array.from(document.querySelectorAll('.filter-jk-cb:checked')).map(c => c.value);
 
-            const numJKChecked = selJ.length;
+            // Gender Filter UI Highlighting
             const jkToggle = document.querySelector('.filter-jk-cb').closest('.filter-dropdown').querySelector('.dropdown-toggle');
-            if (numJKChecked > 0) jkToggle.classList.add('border-blue-500', 'text-blue-600');
+            if (selJK.length > 0) jkToggle.classList.add('border-blue-500', 'text-blue-600');
             else jkToggle.classList.remove('border-blue-500', 'text-blue-600');
 
             let filtered = [...dataSiswa];
 
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                const keyword = searchInput.value.toLowerCase();
-                if (keyword) {
-                    filtered = filtered.filter(s =>
-                        (s.nama && s.nama.toLowerCase().includes(keyword)) ||
-                        (s.nis && s.nis.toString().toLowerCase().includes(keyword)) ||
-                        (s.kelas && s.kelas.toLowerCase().includes(keyword)) ||
-                        (s.jenis_kelamin && s.jenis_kelamin.toLowerCase().includes(keyword)) ||
-                        (s.status && s.status.toLowerCase().includes(keyword))
-                    );
-                }
+            // 1. Search
+            if (keyword) {
+                filtered = filtered.filter(s =>
+                    (s.nama && s.nama.toLowerCase().includes(keyword)) ||
+                    (s.nis && s.nis.toString().toLowerCase().includes(keyword)) ||
+                    (s.kelas && s.kelas.toLowerCase().includes(keyword)) ||
+                    (s.jenis_kelamin && s.jenis_kelamin.toLowerCase().includes(keyword)) ||
+                    (s.status && s.status.toLowerCase().includes(keyword))
+                );
             }
 
-            if (selK.length > 0) {
-                filtered = filtered.filter(s => {
-                    if (!s.kelas) return false;
-                    return selK.some(k => s.kelas.startsWith(k + ' ') || s.kelas === k);
-                });
+            // 2. Class Filter (New logic)
+            if (selKelas.length > 0) {
+                filtered = filtered.filter(s => s.kelas && selKelas.includes(s.kelas));
+            } else if (selTingkat.length > 0) {
+                filtered = filtered.filter(s => s.kelas && selTingkat.some(t => s.kelas.startsWith(t + ' ')));
             }
 
-            if (selJ.length > 0) {
+            // 3. Gender Filter
+            if (selJK.length > 0) {
                 filtered = filtered.filter(s => {
                     if (!s.jenis_kelamin) return false;
                     const jk = (s.jenis_kelamin === 'Laki-Laki' || s.jenis_kelamin === 'Laki-laki' || s.jenis_kelamin === 'L') ? 'L' : 'P';
-                    return selJ.includes(jk);
+                    return selJK.includes(jk);
                 });
             }
 
@@ -763,7 +738,7 @@
                     if (container) {
                         let html = '';
                         dataJurusan.forEach(item => {
-                            html += `<div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors" data-value="${item.kode}">${item.nama}</div>`;
+                            html += `<div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors" data-value="${item.kode}">${item.nama}</div>`;
                         });
                         container.innerHTML = html;
                     }
@@ -777,10 +752,104 @@
             try {
                 const res = await getAPI('/kelas');
                 if (res && res.status === 200) {
-                    dataKelas = res.data;
+                    dataKelas = res.data || [];
+
+                    // Natural sort by name
+                    dataKelas.sort((a, b) => {
+                        const nameA = a.kelas_nama || a.kelas || '';
+                        const nameB = b.kelas_nama || b.kelas || '';
+                        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+                    });
+
+                    // Populate filter options
+                    const container = document.getElementById('filter_kelas_options');
+                    if (!container) return;
+
+                    // Group classes by Grade (Tingkat)
+                    const grouped = {};
+                    dataKelas.forEach(k => {
+                        const tingkat = k.tingkat || k.kelas?.match(/^(X{1,3}I{0,2})/)?.[1] || 'Lainnya';
+                        if (!grouped[tingkat]) grouped[tingkat] = [];
+                        grouped[tingkat].push(k);
+                    });
+
+                    // Clear previous options except header
+                    const header = container.firstElementChild;
+                    container.innerHTML = '';
+                    if (header) container.appendChild(header);
+
+                    // Render "Angkatan X" checkboxes + per-class options
+                    const tingkatOrder = ['X', 'XI', 'XII'];
+                    tingkatOrder.forEach(tingkat => {
+                        if (!grouped[tingkat]) return;
+
+                        // Angkatan/Grade checkbox
+                        const section = document.createElement('label');
+                        section.className = 'flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none border-b border-gray-50 bg-gray-50/30';
+                        section.innerHTML = `
+                            <input type="checkbox" value="${tingkat}" class="filter-angkatan-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500" onchange="toggleAngkatan('${tingkat}', this.checked)">
+                            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Angkatan ${tingkat}</span>
+                        `;
+                        container.appendChild(section);
+
+                        grouped[tingkat].forEach(k => {
+                            const className = k.kelas_nama || k.kelas || '';
+                            const label = document.createElement('label');
+                            label.className = 'flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none';
+                            label.innerHTML = `
+                                <input type="checkbox" value="${className}" class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500" data-tingkat="${tingkat}" onchange="updateKelasFilterLabel(); applyFilters();">
+                                <div>
+                                    <span class="text-[13px] text-gray-700 font-bold">${className}</span>
+                                    ${k.jurusan ? `<span class="text-[11px] text-gray-400 ml-1">${k.jurusan}</span>` : ''}
+                                </div>`;
+                            container.appendChild(label);
+                        });
+                    });
                 }
             } catch (e) {
                 console.error(e);
+            }
+        }
+
+        window.toggleAngkatan = function (tingkat, isChecked) {
+            const checkboxes = document.querySelectorAll(`.filter-kelas-cb[data-tingkat="${tingkat}"]`);
+            checkboxes.forEach(cb => {
+                cb.checked = isChecked;
+            });
+            updateKelasFilterLabel();
+            applyFilters();
+        };
+
+        function updateKelasFilterLabel() {
+            const sel = Array.from(document.querySelectorAll('.filter-kelas-cb:checked'));
+            const label = document.getElementById('filter_kelas_label');
+            const toggle = document.querySelector('#filter_kelas_dropdown .dropdown-toggle');
+
+            // Update Angkatan checkboxes state
+            const tingkatOrder = ['X', 'XI', 'XII'];
+            tingkatOrder.forEach(tingkat => {
+                const angkatanCb = document.querySelector(`.filter-angkatan-cb[value="${tingkat}"]`);
+                if (angkatanCb) {
+                    const children = document.querySelectorAll(`.filter-kelas-cb[data-tingkat="${tingkat}"]`);
+                    const checkedCount = Array.from(children).filter(c => c.checked).length;
+                    angkatanCb.checked = children.length > 0 && checkedCount === children.length;
+                    angkatanCb.indeterminate = checkedCount > 0 && checkedCount < children.length;
+                }
+            });
+
+            if (sel.length === 0) {
+                label.innerHTML = '<i class="fas fa-school mr-1.5 text-[11px]"></i>Semua Kelas';
+                toggle?.classList.remove('border-blue-500', 'text-blue-600');
+            } else {
+                const selTingkat = Array.from(document.querySelectorAll('.filter-angkatan-cb:checked')).map(c => c.value);
+                if (selTingkat.length > 0 && selTingkat.length === tingkatOrder.filter(t => document.querySelector(`.filter-angkatan-cb[value="${t}"]`)).length) {
+                    label.textContent = "Semua Kelas Terpilih";
+                } else if (selTingkat.length > 0) {
+                    label.textContent = `Angkatan ${selTingkat.join(', ')}`;
+                } else {
+                    label.textContent = `${sel.length} Kelas Dipilih`;
+                }
+                toggle?.classList.add('border-blue-500', 'text-blue-600');
             }
         }
 
@@ -833,15 +902,15 @@
                     hiddenInput.value = val;
 
                     items.querySelectorAll('.dropdown-item').forEach(el => {
-                        el.classList.remove('bg-emerald-50', 'text-emerald-600');
+                        el.classList.remove('bg-blue-50', 'text-blue-600');
                     });
 
                     if (wrapper.id === 'dropdown_jk') {
-                        option.classList.add('bg-emerald-50', 'text-emerald-600');
+                        option.classList.add('bg-blue-50', 'text-blue-600');
                         text.parentElement.classList.add('text-gray-900');
                         text.parentElement.classList.remove('text-gray-400');
                     } else {
-                        option.classList.add('bg-emerald-50', 'text-emerald-600'); // or blue
+                        option.classList.add('bg-blue-50', 'text-blue-600'); // or blue
                         text.parentElement.classList.add('text-gray-900');
                         text.parentElement.classList.remove('text-gray-400');
                     }
@@ -893,7 +962,7 @@
                 const filteredKelas = dataKelas.filter(k => k.jurusan === val);
                 filteredKelas.forEach(k => {
                     const namaKelasLengkap = `${k.tingkat} ${k.jurusan} ${k.kelas}`;
-                    html += `<div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer transition-colors" data-value="${namaKelasLengkap}">${namaKelasLengkap}</div>`;
+                    html += `<div class="dropdown-item px-4 py-2.5 text-[13px] font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors" data-value="${namaKelasLengkap}">${namaKelasLengkap}</div>`;
                 });
                 if (filteredKelas.length === 0) {
                     html = `<div class="px-4 py-2.5 text-[13px] font-bold text-gray-400">Kelas tidak tersedia</div>`;
@@ -913,9 +982,9 @@
                     const items = wrapper.querySelectorAll('.dropdown-item');
                     items.forEach(el => {
                         if (el.getAttribute('data-value') === value) {
-                            el.classList.add('bg-emerald-50', 'text-emerald-600');
+                            el.classList.add('bg-blue-50', 'text-blue-600');
                         } else {
-                            el.classList.remove('bg-emerald-50', 'text-emerald-600');
+                            el.classList.remove('bg-blue-50', 'text-blue-600');
                         }
                     });
 
@@ -951,6 +1020,17 @@
                 currentSiswaId = null;
                 currentOrtuId = null;
                 document.getElementById('form_poin').value = 0;
+
+                // Fetch Max NIS to suggest next NIS
+                try {
+                    const res = await getAPI('/max-nis');
+                    if (res && res.status === 200 && res.data) {
+                        const nextNIS = parseInt(res.data.max_nis || 0) + 1;
+                        document.getElementById('form_nis').value = String(nextNIS).padStart(4, '0');
+                    }
+                } catch (e) {
+                    console.error("Gagal mengambil NIS terbesar:", e);
+                }
             } else if (mode === 'edit') {
                 title.textContent = 'Edit Data Siswa';
                 currentSiswaId = id;
@@ -1064,14 +1144,14 @@
             if (action === 'create') {
                 title.textContent = 'Tambah Data';
                 message.textContent = 'Apakah Anda yakin ingin menambahkan data siswa ini?';
-                iconWrapper.className = 'w-20 h-20 rounded-[28px] border-[3px] border-emerald-500 bg-white flex items-center justify-center mb-5 shrink-0 shadow-sm';
-                icon.className = 'fas fa-plus text-emerald-500 text-[32px]';
+                iconWrapper.className = 'w-20 h-20 rounded-[28px] border-[3px] border-blue-500 bg-white flex items-center justify-center mb-5 shrink-0 shadow-sm';
+                icon.className = 'fas fa-plus text-blue-500 text-[32px]';
                 // no explicit primary button in reference image (it is blank), 
                 // but let's just make it visible faintly or keep default "HAPUS" style. 
                 // Wait! Image 1 actually shows a white box, which is a ghost button.
                 btn.classList.remove('hidden');
                 btn.textContent = 'SIMPAN';
-                btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] rounded-2xl font-extrabold text-emerald-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-emerald-50 active:scale-95 mb-3';
+                btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] rounded-2xl font-extrabold text-blue-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-blue-50 active:scale-95 mb-3';
             } else if (action === 'edit') {
                 title.textContent = 'Simpan Perubahan';
                 message.textContent = 'Apakah Anda yakin ingin menyimpan perubahan data siswa ini?';
@@ -1091,7 +1171,7 @@
                 btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-[0_2px_10px_rgba(0,0,0,0.03)] rounded-2xl font-extrabold text-red-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-red-50 active:scale-95 mb-3';
             }
 
-            closeModal();
+            // closeModal(); // Preserve form modal background during confirmation
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => {
@@ -1122,7 +1202,7 @@
             messageEl.textContent = message;
 
             if (isSuccess) {
-                iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-50 text-emerald-600';
+                iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-blue-50 text-blue-600';
                 icon.className = 'fas fa-check text-lg';
             } else {
                 iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-50 text-red-600';
@@ -1160,6 +1240,7 @@
                     if (res && res.status === 201) {
                         await loadSiswa();
                         showToast('Berhasil', 'Data siswa berhasil ditambahkan', true);
+                        closeModal();
                     } else {
                         showToast('Gagal', res.message || 'Gagal menambahkan data', false);
                     }
@@ -1168,6 +1249,7 @@
                     if (res && res.status === 200) {
                         await loadSiswa();
                         showToast('Berhasil', 'Data siswa berhasil diubah', true);
+                        closeModal();
                     } else {
                         showToast('Gagal', res.message || 'Gagal mengubah data', false);
                     }
@@ -1208,7 +1290,7 @@
                     <tr class="hover:bg-gray-50/80 transition-colors group">
                         <td class="py-4 px-6 text-center text-gray-500 font-semibold">${index + 1}</td>
                         <td class="py-4 px-6">
-                            <p class="font-bold text-gray-900 group-hover:text-[#054030] transition-colors" title="${item.nama}">${displayName}</p>
+                            <p class="font-bold text-gray-900 group-hover:text-[#1e3a8a] transition-colors" title="${item.nama}">${displayName}</p>
                             <p class="text-xs text-gray-500 font-medium mt-0.5"><span class="text-gray-400">NIS:</span> ${item.nis || '-'}</p>
                         </td>
                         <td class="py-4 px-6">
@@ -1221,7 +1303,7 @@
                             <span class="font-bold border border-gray-200 px-3 py-1 rounded-md text-sm ${(item.total_poin !== undefined ? item.total_poin : item.poin) > 0 ? 'text-red-600 bg-red-50 border-red-100' : 'text-gray-600'}">${item.total_poin !== undefined ? item.total_poin : (item.poin || 0)}</span>
                         </td>
                         <td class="py-4 px-6 text-center">
-                            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ${isAktif ? 'bg-emerald-100 text-emerald-700' : isLulus ? 'bg-blue-200 text-blue-600' : 'bg-red-100 text-red-700'}">
+                            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ${isAktif ? 'bg-blue-100 text-blue-700' : isLulus ? 'bg-blue-200 text-blue-600' : 'bg-red-100 text-red-700'}">
                                 ${isAktif ? '<i class="fas fa-check-circle mr-1 mt-0.5"></i> Aktif'
                         : isLulus ? '<i class="fas fa-check-circle mr-1 mt-0.5"></i> Lulus'
                             : '<i class="fas fa-times-circle mr-1 mt-0.5"></i> Non-Aktif'}

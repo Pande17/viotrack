@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Dashboard Admin - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <!-- Tailwind CSS Output -->
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
         <div class="flex-1 overflow-y-auto p-8 relative">
             <!-- Background Decoration -->
             <div
-                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10">
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none -z-10">
             </div>
 
             <div class="max-w-7xl mx-auto space-y-8">
@@ -37,24 +37,24 @@
                 <!-- Welcome Banner -->
                 <div
                     class="bg-white rounded-[24px] p-8 border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex justify-between items-center relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-gradient-to-r from-emerald-50/50 to-white pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-white pointer-events-none">
                     </div>
                     <div class="relative z-10 w-full md:w-2/3">
                         <div class="flex items-center gap-2 mb-2">
                             <span
-                                class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider">Dashboard
+                                class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Dashboard
                                 Aktif</span>
                         </div>
                         <h2 class="text-2xl md:text-3xl font-black text-gray-900 mb-2">Selamat Datang, <span
-                                id="welcomeName" class="text-[#054030]">Admin</span>! 👋</h2>
+                                id="welcomeName" class="text-[#1e3a8a]">Admin</span>! 👋</h2>
                         <p class="text-gray-500 text-sm md:text-base leading-relaxed">Kelola dan pantau seluruh data
                             kedisiplinan dan pelanggaran siswa secara real-time dari satu tempat. Pastikan ketertiban
                             lingkungan sekolah tetap terjaga.</p>
                     </div>
                     <!-- Decorative element right side -->
                     <div
-                        class="hidden md:flex relative z-10 w-32 h-32 bg-emerald-50 rounded-full items-center justify-center border-8 border-white shadow-sm transition-transform group-hover:scale-105 duration-500">
-                        <i class="fas fa-chart-pie text-5xl text-emerald-300"></i>
+                        class="hidden md:flex relative z-10 w-32 h-32 bg-blue-50 rounded-full items-center justify-center border-8 border-white shadow-sm transition-transform group-hover:scale-105 duration-500">
+                        <i class="fas fa-chart-pie text-5xl text-blue-300"></i>
                     </div>
                 </div>
 
@@ -77,13 +77,13 @@
                     </div>
 
                     <!-- Card 2: Jumlah Guru -->
-                    <div class="bg-white rounded-[24px] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-gray-100 flex items-center gap-5 hover:border-emerald-200 transition-all group cursor-default relative overflow-hidden cursor-pointer"
+                    <div class="bg-white rounded-[24px] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-gray-100 flex items-center gap-5 hover:border-blue-200 transition-all group cursor-default relative overflow-hidden cursor-pointer"
                         onclick=" window.location.href='guru.html'">
                         <div
-                            class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-50/50 rounded-full group-hover:scale-150 transition-transform duration-500 pointer-events-none">
+                            class="absolute -right-4 -bottom-4 w-24 h-24 bg-blue-50/50 rounded-full group-hover:scale-150 transition-transform duration-500 pointer-events-none">
                         </div>
                         <div
-                            class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-500 shadow-sm relative z-10">
+                            class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-500 shadow-sm relative z-10">
                             <i class="fas fa-chalkboard-teacher text-2xl"></i>
                         </div>
                         <div class="relative z-10">
@@ -177,7 +177,7 @@
                                     Data</span>
                             </p>
                             <button onclick="window.location.href='pelanggaran.html'"
-                                class="mt-4 text-sm font-bold text-[#054030] hover:text-[#0a6c52] transition-colors flex items-center gap-1 mx-auto md:mx-0 cursor-pointer">
+                                class="mt-4 text-sm font-bold text-[#1e3a8a] hover:text-blue-700 transition-colors flex items-center gap-1 mx-auto md:mx-0 cursor-pointer">
                                 Lihat Rekapitulasi Detail <i class="fas fa-arrow-right text-xs"></i>
                             </button>
                         </div>
@@ -200,7 +200,7 @@
                                 lanjut segera dari BK.</p>
                         </div>
                         <a href="siswa.html"
-                            class="text-white bg-[#054030] hover:bg-[#032e22] text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors text-center shadow-sm">
+                            class="text-white bg-[#1e3a8a] hover:bg-[#1e40af] text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors text-center shadow-sm">
                             Kelola Siswa
                         </a>
                     </div>
@@ -231,8 +231,7 @@
 
             </div>
 
-            <!-- Footer -->
-            <div id="footer-container"></div>
+
         </div>
     </main>
 
@@ -242,7 +241,6 @@
         import { loadComponents } from '../../components/layout.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
-            // Muat komponen Layout terlebih dahulu
             await loadComponents();
 
             // Cek Autentikasi
@@ -331,7 +329,7 @@
                 }
 
                 // Beri sedikit jeda loading agar transisi terlihat elegan
-                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-gray-400"><i class="fas fa-spinner fa-spin text-xl mb-2 text-emerald-600"></i><p class="text-sm">Memuat...</p></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-gray-400"><i class="fas fa-spinner fa-spin text-xl mb-2 text-blue-600"></i><p class="text-sm">Memuat...</p></td></tr>`;
 
                 setTimeout(() => {
                     let html = '';

@@ -22,5 +22,4 @@ function getDBConnection()
         echo "Connection failed: " . $e->getMessage();
         exit();
     }
-}
-?>
+}

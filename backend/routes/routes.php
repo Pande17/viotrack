@@ -146,6 +146,15 @@ switch ($endpoint) {
         }
         break;
 
+    case 'max-nis':
+        if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+            $siswaController->getMaxNIS();
+        }
+        else {
+            BadRequest(null, 'Method Not Allowed');
+        }
+        break;
+
     case 'jenis-pelanggaran':
         switch ($_SERVER['REQUEST_METHOD']) {
             case 'GET':

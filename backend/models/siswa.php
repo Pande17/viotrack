@@ -183,4 +183,12 @@ class SiswaModel
         $stmt->bindParam(':id', $id);
         return $stmt->execute();
     }
+
+    public function getMaxNIS()
+    {
+        $stmt = $this->db->prepare("SELECT MAX(CAST(nis AS UNSIGNED)) as max_nis FROM siswa WHERE deleted_at IS NULL");
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result['max_nis'] ?? 0;
+    }
 }

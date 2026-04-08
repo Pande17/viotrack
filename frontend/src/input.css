@@ -29,7 +29,7 @@
 @layer components {
   .filter-btn.active {
     background-color: white;
-    color: #054030;
+    color: #1e3a8a;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     font-weight: 600;
   }

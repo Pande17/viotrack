@@ -2,34 +2,66 @@ import { putAPI, getAPI } from '../../utils/fetchData.js';
 
 export async function loadComponents(basePrefix = '../../') {
     try {
-        const [sidebarRes, headerRes, footerRes] = await Promise.all([
+        const [sidebarRes, headerRes] = await Promise.all([
             fetch(`${basePrefix}components/sidebar.html`),
             fetch(`${basePrefix}components/header.html`),
-            fetch(`${basePrefix}components/footer.html`)
         ]);
 
         const sidebarContainer = document.getElementById('sidebar-container');
         const headerContainer = document.getElementById('header-container');
-        const footerContainer = document.getElementById('footer-container');
 
         if (sidebarContainer) {
             let sidebarHtml = await sidebarRes.text();
-            
+
             // Adjust prefix for nested routes
             if (basePrefix !== '../../') {
                 const pageBase = `${basePrefix}pages/admin/`;
                 sidebarHtml = sidebarHtml.replaceAll('href="', `href="${pageBase}`);
                 sidebarHtml = sidebarHtml.replaceAll('src="../../', `src="${basePrefix}`);
-                
+
                 // Allow surat links to remain nested
                 sidebarHtml = sidebarHtml.replaceAll(`href="${pageBase}surat/`, `href="${basePrefix}pages/admin/surat/`);
             }
-            
+
             sidebarContainer.innerHTML = sidebarHtml;
         }
-        
+
         if (headerContainer) headerContainer.innerHTML = await headerRes.text();
-        if (footerContainer) footerContainer.innerHTML = await footerRes.text();
+
+        // --- Shared Modal Utility Functions ---
+        const openModal = (modal, overlay) => {
+            if (!modal || !overlay) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.add('opacity-100');
+                overlay.classList.remove('opacity-0');
+                const content = modal.querySelector('div:not(.absolute)');
+                if (content) {
+                    content.classList.remove('scale-90', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }
+            }, 50);
+        };
+
+        const closeModal = (modal, overlay, keepOverlay = false) => {
+            if (!modal || !overlay) return;
+            if (!keepOverlay) {
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+            }
+            const content = modal.querySelector('div:not(.absolute)');
+            if (content) {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-90', 'opacity-0');
+            }
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (!keepOverlay) overlay.classList.add('hidden');
+            }, 300);
+        };
 
         // Highlight active link in sidebar
         const currentPath = window.location.pathname;
@@ -57,7 +89,7 @@ export async function loadComponents(basePrefix = '../../') {
             if (!href) return;
             const normalizedHref = href.replace('../../', '');
             const targetFilename = normalizedHref.split('/').pop();
-            
+
             // Stricter comparison using the extracted filename to avoid 'jenis_pelanggaran' matching 'pelanggaran'
             const isActive = filename === targetFilename;
 
@@ -128,13 +160,26 @@ export async function loadComponents(basePrefix = '../../') {
             });
         }
 
-        // Logout
+        // Logout logic with confirmation
         const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
+        const logoutModal = document.getElementById('logoutConfirmModal');
+        const logoutOverlay = document.getElementById('logoutConfirmOverlay');
+        const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+        const proceedLogoutBtn = document.getElementById('proceedLogoutBtn');
+
+        if (logoutBtn && logoutModal) {
             logoutBtn.addEventListener('click', () => {
+                openModal(logoutModal, logoutOverlay);
+            });
+
+            cancelLogoutBtn.addEventListener('click', () => {
+                closeModal(logoutModal, logoutOverlay);
+            });
+
+            proceedLogoutBtn.addEventListener('click', () => {
                 localStorage.removeItem('user');
                 localStorage.removeItem('token');
-                window.location.href = '../Login.html';
+                window.location.href = basePrefix + 'pages/Login.html';
             });
         }
 
@@ -143,7 +188,7 @@ export async function loadComponents(basePrefix = '../../') {
         if (userStrRaw) {
             const user = JSON.parse(userStrRaw);
             const role = user.role ? user.role.toLowerCase() : (user.type || '');
-            
+
             const sidebarNavMain = document.getElementById('sidebarNavMain');
             const sidebarNavPelanggaran = document.getElementById('sidebarNavPelanggaran');
             const sidebarNavSurat = document.getElementById('sidebarNavSurat');
@@ -163,7 +208,7 @@ export async function loadComponents(basePrefix = '../../') {
                 if (sidebarNavSurat) {
                     const cetakLinks = sidebarNavSurat.querySelectorAll('a[href*="cetak-surat.html"], a[href*="/form.html"]');
                     cetakLinks.forEach(link => link.classList.add('hidden', 'role-restricted'));
-                    
+
                     // Hide the HR separator
                     const hr = sidebarNavSurat.querySelector('hr');
                     if (hr) hr.classList.add('hidden', 'role-restricted');
@@ -216,10 +261,12 @@ export async function loadComponents(basePrefix = '../../') {
         const modalOverlay = document.getElementById('modalOverlay');
         const profileModal = document.getElementById('profileModal');
         const confirmModal = document.getElementById('confirmModal');
+        const logoutConfirmModal = document.getElementById('logoutConfirmModal');
 
         if (modalOverlay) document.body.appendChild(modalOverlay);
         if (profileModal) document.body.appendChild(profileModal);
         if (confirmModal) document.body.appendChild(confirmModal);
+        if (logoutConfirmModal) document.body.appendChild(logoutConfirmModal);
 
         // --- Profile & Confirmation Modal Logic ---
         const userProfileBtn = document.getElementById('userProfileBtn');
@@ -248,33 +295,6 @@ export async function loadComponents(basePrefix = '../../') {
         const siswaAddressField = document.getElementById('siswaAddressField');
         const profileAlamat = document.getElementById('profileAlamat');
 
-        const openModal = (modal, overlay) => {
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            overlay.classList.remove('hidden');
-            setTimeout(() => {
-                overlay.classList.add('opacity-100');
-                overlay.classList.remove('opacity-0');
-                const content = modal.querySelector('div:not(.absolute)');
-                content.classList.remove('scale-90', 'opacity-0');
-                content.classList.add('scale-100', 'opacity-100');
-            }, 50);
-        };
-
-        const closeModal = (modal, overlay, keepOverlay = false) => {
-            if (!keepOverlay) {
-                overlay.classList.remove('opacity-100');
-                overlay.classList.add('opacity-0');
-            }
-            const content = modal.querySelector('div:not(.absolute)');
-            content.classList.remove('scale-100', 'opacity-100');
-            content.classList.add('scale-90', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                if (!keepOverlay) overlay.classList.add('hidden');
-            }, 300);
-        };
 
         if (userProfileBtn && profileModal && confirmModal) {
             userProfileBtn.addEventListener('click', async () => {

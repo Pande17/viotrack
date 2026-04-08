@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistem Poin Pelanggaran</title>
-    <link rel="icon" href="../assets/img/viopoints.png">
+    <title>Login - VioTrack</title>
+    <link rel="icon" href="../assets/img/viotrack.png">
     <!-- Tailwind CSS Output -->
     <link href="../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,28 +25,28 @@
         <!-- Logo Placeholder -->
         <div class="flex justify-center mb-6">
             <div
-                class="h-16 w-16 bg-[#054030] rounded-2xl flex items-center justify-center shadow-lg shadow-[#054030]/20">
-                <img src="../assets/img/viopoints.png" alt="Logo">
+                class="h-16 w-16 bg-[#1e3a8a] rounded-2xl flex items-center justify-center shadow-lg shadow-blue-900/20">
+                <img src="../assets/img/viotrack.png" alt="Logo">
             </div>
         </div>
 
         <div class="text-center mb-8">
             <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Selamat Datang</h1>
-            <p class="text-sm text-gray-500 mt-2">Masuk ke sistem poin pelanggaran</p>
+            <p class="text-sm text-gray-500 mt-2">Masuk ke Viotrack</p>
         </div>
 
         <form id="loginForm" class="space-y-5">
             <div>
                 <label for="username" class="block text-sm font-medium text-gray-700 mb-1.5">Username</label>
                 <input type="text" id="username" name="username" required
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#054030]/20 focus:border-[#054030] transition-colors bg-gray-50/50"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors bg-gray-50/50"
                     placeholder="Masukkan username">
             </div>
 
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
                 <input type="password" id="password" name="password" required
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#054030]/20 focus:border-[#054030] transition-colors bg-gray-50/50"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors bg-gray-50/50"
                     placeholder="Masukkan password">
             </div>
 
@@ -60,7 +60,7 @@
             </div>
 
             <button type="submit" id="submitBtn"
-                class="w-full bg-[#054030] hover:bg-[#043324] active:scale-[0.98] text-white font-medium py-3 rounded-xl transition-all shadow-md shadow-[#054030]/20 flex items-center justify-center gap-2">
+                class="w-full bg-[#1e3a8a] hover:bg-[#1e40af] active:scale-[0.98] text-white font-medium py-3 rounded-xl transition-all shadow-md shadow-blue-900/20 flex items-center justify-center gap-2">
                 Masuk
             </button>
         </form>

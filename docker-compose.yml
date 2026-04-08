@@ -2,11 +2,10 @@ services:
     app:
         build: ./backend
         platform: linux/amd64
-        container_name: php-backend
+        container_name: php-backend_html
         working_dir: /var/www/html
         volumes:
             - ./backend:/var/www/html
-            # - ./backend/000-default.conf:/etc/apache2/sites-available/000-default.conf
         ports:
             - '8000:8000'
         environment:
@@ -17,7 +16,7 @@ services:
     frontend:
         build: ./frontend
         platform: linux/amd64
-        container_name: frontend
+        container_name: html-frontend
         working_dir: /app
         volumes:
             - ./frontend:/app
@@ -28,12 +27,11 @@ services:
             - TZ=Asia/Singapore
         tty: true
         stdin_open: true
-        # Menjalankan dev script (sudah berisi concurrent server dan tailwind)
         command: sh -c "npm run dev"
     db:
         image: mysql:8.0
         platform: linux/amd64
-        container_name: mysql
+        container_name: db_mysql
         restart: always
         environment:
             - MYSQL_ROOT_PASSWORD=root
@@ -48,7 +46,7 @@ services:
     phpmyadmin:
         image: phpmyadmin/phpmyadmin
         platform: linux/amd64
-        container_name: phpmyadmin
+        container_name: phpmyadmin_html
         restart: always
         ports:
             - '8080:80'

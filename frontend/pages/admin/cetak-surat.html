@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat Surat Baru - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Buat Surat Baru - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -48,7 +48,7 @@
 
         <div class="flex-1 overflow-y-auto p-8 relative">
             <div
-                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10">
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none -z-10">
             </div>
 
             <div class="max-w-7xl mx-auto">
@@ -64,15 +64,15 @@
                 <div id="step1" class="step-transition">
                     <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
                         <span
-                            class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">1</span>
+                            class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">1</span>
                         Pilih Jenis Surat
                     </h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         <!-- Surat Pernyataan Siswa -->
                         <div onclick="selectLetterType('Surat Pernyataan Siswa')"
-                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
+                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
                             <div
-                                class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
+                                class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-user-edit text-2xl"></i>
                             </div>
                             <h4 class="font-bold text-gray-900 mb-2">Surat Pernyataan Siswa</h4>
@@ -82,7 +82,7 @@
 
                         <!-- Surat Pemanggilan Orang Tua -->
                         <div onclick="selectLetterType('Surat Pemanggilan Orang Tua')"
-                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
+                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
                             <div
                                 class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-bullhorn text-2xl"></i>
@@ -94,7 +94,7 @@
 
                         <!-- Surat Pernyataan Orang Tua -->
                         <div onclick="selectLetterType('Surat Pernyataan Orang Tua')"
-                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
+                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
                             <div
                                 class="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-file-signature text-2xl"></i>
@@ -106,7 +106,7 @@
 
                         <!-- Surat Keterangan Pindah Sekolah -->
                         <div onclick="selectLetterType('Surat Pindah Sekolah')"
-                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
+                            class="group bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/5 transition-all cursor-pointer flex flex-col items-center text-center">
                             <div
                                 class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-600 mb-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-exchange-alt text-2xl"></i>
@@ -127,8 +127,8 @@
     <!-- Toast Component -->
     <div id="toast" class="fixed bottom-8 right-8 z-[9999] hidden animate-in slide-in-from-right-full duration-300">
         <div
-            class="bg-white border-l-4 border-emerald-500 shadow-2xl rounded-xl p-5 flex items-center gap-4 min-w-[320px]">
-            <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-500">
+            class="bg-white border-l-4 border-blue-500 shadow-2xl rounded-xl p-5 flex items-center gap-4 min-w-[320px]">
+            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500">
                 <i class="fas fa-check-circle text-xl"></i>
             </div>
             <div>

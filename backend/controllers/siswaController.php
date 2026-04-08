@@ -161,4 +161,12 @@ class SiswaController
             }
         }
     }
+
+    public function getMaxNIS()
+    {
+        if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+            $maxNIS = $this->model->getMaxNIS();
+            Success(['max_nis' => $maxNIS], "NIS terbesar berhasil diambil");
+        }
+    }
 }

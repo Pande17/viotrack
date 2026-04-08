@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jenis Pelanggaran - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Jenis Pelanggaran - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -40,21 +40,33 @@
                         <div class="flex flex-wrap gap-3 w-full xl:w-auto">
                             <!-- Sort Poin -->
                             <div class="relative filter-dropdown" data-type="single" id="sort_poin_dropdown">
-                                <div class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-amber-500 hover:text-amber-600 transition-all dropdown-toggle shadow-sm w-[210px]">
-                                    <span id="sort_poin_label"><i class="fas fa-arrow-up-short-wide mr-1.5 text-[11px]"></i>Poin Terkecil</span>
-                                    <i class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
+                                <div
+                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-amber-500 hover:text-amber-600 transition-all dropdown-toggle shadow-sm w-[210px]">
+                                    <span id="sort_poin_label"><i
+                                            class="fas fa-arrow-up-short-wide mr-1.5 text-[11px]"></i>Poin
+                                        Terkecil</span>
+                                    <i
+                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
                                 </div>
-                                <div class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-52 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
-                                    <div class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">URUT POIN</div>
-                                    <div id="sort_poin_asc" class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors bg-amber-50 text-amber-600" onclick="setSortPoin('asc')">
+                                <div
+                                    class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-52 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
+                                    <div
+                                        class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
+                                        URUT POIN</div>
+                                    <div id="sort_poin_asc"
+                                        class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors bg-amber-50 text-amber-600"
+                                        onclick="setSortPoin('asc')">
                                         <i class="fas fa-arrow-up-short-wide text-[11px]"></i>
                                         <span class="text-[13px] font-bold">Poin Terkecil</span>
                                         <i class="fas fa-check ml-auto text-[10px] check-poin-asc"></i>
                                     </div>
-                                    <div id="sort_poin_desc" class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors text-gray-700" onclick="setSortPoin('desc')">
+                                    <div id="sort_poin_desc"
+                                        class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors text-gray-700"
+                                        onclick="setSortPoin('desc')">
                                         <i class="fas fa-arrow-down-short-wide text-[11px]"></i>
                                         <span class="text-[13px] font-bold">Poin Terbanyak</span>
-                                        <i class="fas fa-check ml-auto text-[10px] check-poin-desc" style="display:none"></i>
+                                        <i class="fas fa-check ml-auto text-[10px] check-poin-desc"
+                                            style="display:none"></i>
                                     </div>
                                 </div>
                             </div>
@@ -176,7 +188,8 @@
             <div
                 class="px-6 py-5 bg-white border-t border-gray-50 flex items-center justify-end gap-2 sticky bottom-0 z-10 w-full shrink-0">
                 <button type="button" onclick="closeModal()"
-                    class="px-10 py-3 font-black text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all text-xs uppercase tracking-widest shadow-lg shadow-blue-500/20 active:scale-95">Tutup Detail</button>
+                    class="px-10 py-3 font-black text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all text-xs uppercase tracking-widest shadow-lg shadow-blue-500/20 active:scale-95">Tutup
+                    Detail</button>
             </div>
         </div>
     </div>
@@ -193,7 +206,8 @@
                 <i id="confirmIcon" class="fas fa-trash-alt text-red-500 text-[32px]"></i>
             </div>
             <h3 id="confirmTitle" class="text-[19px] font-black text-gray-900 mb-2 tracking-tight">Hapus Data?</h3>
-            <p id="confirmMessage" class="text-[12px] font-medium text-gray-500 leading-relaxed mb-6 px-2">Data jenis pelanggaran yang
+            <p id="confirmMessage" class="text-[12px] font-medium text-gray-500 leading-relaxed mb-6 px-2">Data jenis
+                pelanggaran yang
                 dihapus tidak dapat dikembalikan.</p>
             <div class="w-full flex flex-col gap-0 mt-1 pb-1">
                 <button type="button" id="confirmActionBtn" onclick="executeConfirm()"
@@ -532,7 +546,7 @@
                 toggle.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const isOpen = !menu.classList.contains('hidden');
-                    
+
                     // Close others
                     document.querySelectorAll('.filter-dropdown .dropdown-menu').forEach(m => {
                         if (m === menu) return;

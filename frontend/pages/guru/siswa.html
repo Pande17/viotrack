@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Siswa - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Data Siswa - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <!-- Tailwind CSS Output -->
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -68,40 +68,20 @@
                                 </div>
                             </div>
 
-                            <!-- Kelas Dropdown -->
-                            <div class="relative filter-dropdown group" data-type="multi">
+                            <!-- Filter Kelas (Angkatan + Kelas digabung) -->
+                            <div class="relative filter-dropdown group" data-type="multi" id="filter_kelas_dropdown">
                                 <div
-                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-4 justify-between items-center text-[13px] font-bold text-gray-600 hover:border-blue-500 hover:text-blue-600 transition-all dropdown-toggle shadow-sm w-[170px]">
-                                    <span>Angkatan Kelas</span>
+                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-blue-500 hover:text-blue-600 transition-all dropdown-toggle shadow-sm w-[190px]">
+                                    <span id="filter_kelas_label"><i class="fas fa-school mr-1.5 text-[11px]"></i>Semua
+                                        Kelas</span>
                                     <i
-                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon"></i>
+                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
                                 </div>
-                                <div
-                                    class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-48 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
+                                <div class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-64 bg-white rounded-xl shadow-[0_4px_20_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200 max-h-72 overflow-y-auto"
+                                    id="filter_kelas_options">
                                     <div
                                         class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
-                                        FILTER ANGKATAN KELAS</div>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="X"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas X</span>
-                                    </label>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="XI"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas XI</span>
-                                    </label>
-                                    <label
-                                        class="flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none">
-                                        <input type="checkbox" value="XII"
-                                            class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                                            onchange="applyFilters()">
-                                        <span class="text-[13px] text-gray-700 font-bold">Kelas XII</span>
-                                    </label>
+                                        FILTER ANGKATAN & KELAS</div>
                                 </div>
                             </div>
 
@@ -174,7 +154,6 @@
             </div>
         </div>
 
-        <div id="footer-container"></div>
         </div>
     </main>
 
@@ -498,7 +477,7 @@
     <!-- Toast Notification -->
     <div id="toastNotification"
         class="fixed top-6 right-6 hidden items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl shadow-xl transform transition-all duration-300 translate-x-full opacity-0"
-        style="z-index: 10000; min-w: 300px;">
+        style="z-index: 10000; min-width: 300px;">
         <div id="toastIconContainer" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
             <i id="toastIcon" class="fas fa-check text-lg"></i>
         </div>
@@ -567,49 +546,44 @@
         }
 
         window.applyFilters = function () {
-            const kCb = document.querySelectorAll('.filter-kelas-cb:checked');
-            const jCb = document.querySelectorAll('.filter-jk-cb:checked');
-            let selK = Array.from(kCb).map(c => c.value);
-            let selJ = Array.from(jCb).map(c => c.value);
+            const searchInput = document.getElementById('searchInput');
+            let keyword = searchInput ? searchInput.value.toLowerCase() : '';
 
-            const numKelasChecked = selK.length;
-            const kelasToggle = document.querySelector('.filter-kelas-cb').closest('.filter-dropdown').querySelector('.dropdown-toggle');
-            if (numKelasChecked > 0) kelasToggle.classList.add('border-blue-500', 'text-blue-600');
-            else kelasToggle.classList.remove('border-blue-500', 'text-blue-600');
+            const selKelas = Array.from(document.querySelectorAll('.filter-kelas-cb:checked')).map(c => c.value);
+            const selTingkat = Array.from(document.querySelectorAll('.filter-angkatan-cb:checked')).map(c => c.value);
+            const selJK = Array.from(document.querySelectorAll('.filter-jk-cb:checked')).map(c => c.value);
 
-            const numJKChecked = selJ.length;
+            // Gender Filter UI Highlighting
             const jkToggle = document.querySelector('.filter-jk-cb').closest('.filter-dropdown').querySelector('.dropdown-toggle');
-            if (numJKChecked > 0) jkToggle.classList.add('border-blue-500', 'text-blue-600');
+            if (selJK.length > 0) jkToggle.classList.add('border-blue-500', 'text-blue-600');
             else jkToggle.classList.remove('border-blue-500', 'text-blue-600');
 
             let filtered = [...dataSiswa];
 
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                const keyword = searchInput.value.toLowerCase();
-                if (keyword) {
-                    filtered = filtered.filter(s =>
-                        (s.nama && s.nama.toLowerCase().includes(keyword)) ||
-                        (s.nis && s.nis.toString().toLowerCase().includes(keyword)) ||
-                        (s.kelas && s.kelas.toLowerCase().includes(keyword)) ||
-                        (s.jenis_kelamin && s.jenis_kelamin.toLowerCase().includes(keyword)) ||
-                        (s.status && s.status.toLowerCase().includes(keyword))
-                    );
-                }
+            // 1. Search
+            if (keyword) {
+                filtered = filtered.filter(s =>
+                    (s.nama && s.nama.toLowerCase().includes(keyword)) ||
+                    (s.nis && s.nis.toString().toLowerCase().includes(keyword)) ||
+                    (s.kelas && s.kelas.toLowerCase().includes(keyword)) ||
+                    (s.jenis_kelamin && s.jenis_kelamin.toLowerCase().includes(keyword)) ||
+                    (s.status && s.status.toLowerCase().includes(keyword))
+                );
             }
 
-            if (selK.length > 0) {
-                filtered = filtered.filter(s => {
-                    if (!s.kelas) return false;
-                    return selK.some(k => s.kelas.startsWith(k + ' ') || s.kelas === k);
-                });
+            // 2. Class Filter (New logic)
+            if (selKelas.length > 0) {
+                filtered = filtered.filter(s => s.kelas && selKelas.includes(s.kelas));
+            } else if (selTingkat.length > 0) {
+                filtered = filtered.filter(s => s.kelas && selTingkat.some(t => s.kelas.startsWith(t + ' ')));
             }
 
-            if (selJ.length > 0) {
+            // 3. Gender Filter
+            if (selJK.length > 0) {
                 filtered = filtered.filter(s => {
                     if (!s.jenis_kelamin) return false;
                     const jk = (s.jenis_kelamin === 'Laki-Laki' || s.jenis_kelamin === 'Laki-laki' || s.jenis_kelamin === 'L') ? 'L' : 'P';
-                    return selJ.includes(jk);
+                    return selJK.includes(jk);
                 });
             }
 
@@ -787,10 +761,104 @@
             try {
                 const res = await getAPI('/kelas');
                 if (res && res.status === 200) {
-                    dataKelas = res.data;
+                    dataKelas = res.data || [];
+
+                    // Natural sort by name
+                    dataKelas.sort((a, b) => {
+                        const nameA = a.kelas_nama || a.kelas || '';
+                        const nameB = b.kelas_nama || b.kelas || '';
+                        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+                    });
+
+                    // Populate filter options
+                    const container = document.getElementById('filter_kelas_options');
+                    if (!container) return;
+
+                    // Group classes by Grade (Tingkat)
+                    const grouped = {};
+                    dataKelas.forEach(k => {
+                        const tingkat = k.tingkat || k.kelas?.match(/^(X{1,3}I{0,2})/)?.[1] || 'Lainnya';
+                        if (!grouped[tingkat]) grouped[tingkat] = [];
+                        grouped[tingkat].push(k);
+                    });
+
+                    // Clear previous options except header
+                    const header = container.firstElementChild;
+                    container.innerHTML = '';
+                    if (header) container.appendChild(header);
+
+                    // Render "Angkatan X" checkboxes + per-class options
+                    const tingkatOrder = ['X', 'XI', 'XII'];
+                    tingkatOrder.forEach(tingkat => {
+                        if (!grouped[tingkat]) return;
+
+                        // Angkatan/Grade checkbox
+                        const section = document.createElement('label');
+                        section.className = 'flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none border-b border-gray-50 bg-gray-50/30';
+                        section.innerHTML = `
+                            <input type="checkbox" value="${tingkat}" class="filter-angkatan-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500" onchange="toggleAngkatan('${tingkat}', this.checked)">
+                            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Angkatan ${tingkat}</span>
+                        `;
+                        container.appendChild(section);
+
+                        grouped[tingkat].forEach(k => {
+                            const className = k.kelas_nama || k.kelas || '';
+                            const label = document.createElement('label');
+                            label.className = 'flex items-center px-4 py-2 hover:bg-gray-50 cursor-pointer select-none';
+                            label.innerHTML = `
+                                <input type="checkbox" value="${className}" class="filter-kelas-cb w-4 h-4 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500" data-tingkat="${tingkat}" onchange="updateKelasFilterLabel(); applyFilters();">
+                                <div>
+                                    <span class="text-[13px] text-gray-700 font-bold">${className}</span>
+                                    ${k.jurusan ? `<span class="text-[11px] text-gray-400 ml-1">${k.jurusan}</span>` : ''}
+                                </div>`;
+                            container.appendChild(label);
+                        });
+                    });
                 }
             } catch (e) {
                 console.error(e);
+            }
+        }
+
+        window.toggleAngkatan = function (tingkat, isChecked) {
+            const checkboxes = document.querySelectorAll(`.filter-kelas-cb[data-tingkat="${tingkat}"]`);
+            checkboxes.forEach(cb => {
+                cb.checked = isChecked;
+            });
+            updateKelasFilterLabel();
+            applyFilters();
+        };
+
+        function updateKelasFilterLabel() {
+            const sel = Array.from(document.querySelectorAll('.filter-kelas-cb:checked'));
+            const label = document.getElementById('filter_kelas_label');
+            const toggle = document.querySelector('#filter_kelas_dropdown .dropdown-toggle');
+
+            // Update Angkatan checkboxes state
+            const tingkatOrder = ['X', 'XI', 'XII'];
+            tingkatOrder.forEach(tingkat => {
+                const angkatanCb = document.querySelector(`.filter-angkatan-cb[value="${tingkat}"]`);
+                if (angkatanCb) {
+                    const children = document.querySelectorAll(`.filter-kelas-cb[data-tingkat="${tingkat}"]`);
+                    const checkedCount = Array.from(children).filter(c => c.checked).length;
+                    angkatanCb.checked = children.length > 0 && checkedCount === children.length;
+                    angkatanCb.indeterminate = checkedCount > 0 && checkedCount < children.length;
+                }
+            });
+
+            if (sel.length === 0) {
+                label.innerHTML = '<i class="fas fa-school mr-1.5 text-[11px]"></i>Semua Kelas';
+                toggle?.classList.remove('border-blue-500', 'text-blue-600');
+            } else {
+                const selTingkat = Array.from(document.querySelectorAll('.filter-angkatan-cb:checked')).map(c => c.value);
+                if (selTingkat.length > 0 && selTingkat.length === tingkatOrder.filter(t => document.querySelector(`.filter-angkatan-cb[value="${t}"]`)).length) {
+                    label.textContent = "Semua Kelas Terpilih";
+                } else if (selTingkat.length > 0) {
+                    label.textContent = `Angkatan ${selTingkat.join(', ')}`;
+                } else {
+                    label.textContent = `${sel.length} Kelas Dipilih`;
+                }
+                toggle?.classList.add('border-blue-500', 'text-blue-600');
             }
         }
 

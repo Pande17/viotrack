@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Kelas - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Manajemen Kelas - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -435,11 +435,21 @@
             if (selTingkat.length > 0) filtered = filtered.filter(k => selTingkat.includes(k.tingkat));
             if (selJurusan.length > 0) filtered = filtered.filter(k => selJurusan.includes(k.jurusan));
 
-            // Sort berdasarkan tingkat
+            // Sort berdasarkan tingkat, lalu nama kelas (natural sort)
             filtered.sort((a, b) => {
                 const orderA = TINGKAT_ORDER[a.tingkat] ?? 99;
                 const orderB = TINGKAT_ORDER[b.tingkat] ?? 99;
-                return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
+
+                if (orderA !== orderB) {
+                    return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
+                }
+
+                // Jika tingkat sama, gunakan natural sort pada nama_kelas
+                const nameA = a.nama_kelas || '';
+                const nameB = b.nama_kelas || '';
+                return sortOrder === 'asc'
+                    ? nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' })
+                    : nameB.localeCompare(nameA, undefined, { numeric: true, sensitivity: 'base' });
             });
 
             renderTable(filtered);

@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Surat - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Daftar Surat - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,16 +19,20 @@
         <div id="header-container"></div>
 
         <div class="flex-1 overflow-y-auto p-8 relative">
-            <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10"></div>
+            <div
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10">
+            </div>
 
             <div class="max-w-7xl mx-auto space-y-8">
                 <!-- Header Section -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-3xl font-black text-gray-900 tracking-tight">Daftar Surat</h2>
-                        <p class="text-[13px] text-gray-500 mt-1 font-medium">Rekapitulasi surat-surat yang telah dicetak</p>
+                        <p class="text-[13px] text-gray-500 mt-1 font-medium">Rekapitulasi surat-surat yang telah
+                            dicetak</p>
                     </div>
-                    <a href="cetak-surat.html" class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
+                    <a href="cetak-surat.html"
+                        class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
                         <i class="fas fa-plus"></i> Buat Surat Baru
                     </a>
                 </div>
@@ -36,35 +40,40 @@
                 <!-- Filters & Search -->
                 <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
                     <div class="flex flex-wrap gap-3 w-full xl:w-auto">
-                         <div class="relative group" id="filter_jenis_dropdown">
-                            <select id="filter_jenis" class="px-5 py-2.5 bg-white border border-gray-100 rounded-full text-[12px] font-bold text-gray-600 shadow-sm outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none pr-10 cursor-pointer min-w-[200px]">
+                        <div class="relative group" id="filter_jenis_dropdown">
+                            <select id="filter_jenis"
+                                class="px-5 py-2.5 bg-white border border-gray-100 rounded-full text-[12px] font-bold text-gray-600 shadow-sm outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none pr-10 cursor-pointer min-w-[200px]">
                                 <option value="">Semua Jenis Surat</option>
                                 <option value="Surat Pernyataan Siswa">Surat Pernyataan Siswa</option>
                                 <option value="Surat Pemanggilan Orang Tua">Surat Pemanggilan Orang Tua</option>
                                 <option value="Surat Pernyataan Orang Tua">Surat Pernyataan Orang Tua</option>
                                 <option value="Surat Pindah Sekolah">Surat Pindah Sekolah</option>
                             </select>
-                            <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
-                         </div>
+                            <i
+                                class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+                        </div>
                     </div>
                     <div class="relative w-full xl:w-80 flex-shrink-0">
                         <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                        <input type="text" id="searchInput" autocomplete="off" placeholder="Cari nama siswa, nomor surat..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-200 rounded-full focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-[13px] font-bold shadow-sm">
+                        <input type="text" id="searchInput" autocomplete="off"
+                            placeholder="Cari nama siswa, nomor surat..."
+                            class="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-200 rounded-full focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-[13px] font-bold shadow-sm">
                     </div>
                 </div>
 
                 <!-- Table -->
-                <div class="bg-white rounded-[24px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 overflow-hidden">
+                <div
+                    class="bg-white rounded-[24px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse whitespace-nowrap min-w-[900px]">
                             <thead>
-                                <tr class="bg-gray-50/50 text-gray-400 text-[10px] uppercase tracking-widest border-b border-gray-100">
+                                <tr
+                                    class="bg-gray-50/50 text-gray-400 text-[10px] uppercase tracking-widest border-b border-gray-100">
                                     <th class="py-5 px-6 font-black text-center w-16">No</th>
                                     <th class="py-5 px-6 font-black">Tanggal</th>
                                     <th class="py-5 px-6 font-black">Nomor Surat</th>
                                     <th class="py-5 px-6 font-black">Jenis Surat</th>
                                     <th class="py-5 px-6 font-black">Siswa Target</th>
-                                    <th class="py-5 px-6 font-black text-center w-[130px]">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tableBody" class="divide-y divide-gray-50 text-[13px] font-bold">
@@ -86,14 +95,15 @@
 
     <!-- Toast -->
     <div id="toast" class="fixed bottom-8 right-8 z-[9999] hidden animate-in slide-in-from-right-full duration-300">
-        <div class="bg-white border-l-4 border-emerald-500 shadow-2xl rounded-xl p-5 flex items-center gap-4 min-w-[320px]">
-             <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-500">
-                 <i class="fas fa-check-circle text-xl"></i>
-             </div>
-             <div>
-                 <h4 class="text-sm font-bold text-gray-900" id="toastTitle">Berhasil</h4>
-                 <p class="text-xs font-medium text-gray-500 mt-0.5" id="toastMsg"></p>
-             </div>
+        <div
+            class="bg-white border-l-4 border-emerald-500 shadow-2xl rounded-xl p-5 flex items-center gap-4 min-w-[320px]">
+            <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-500">
+                <i class="fas fa-check-circle text-xl"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-gray-900" id="toastTitle">Berhasil</h4>
+                <p class="text-xs font-medium text-gray-500 mt-0.5" id="toastMsg"></p>
+            </div>
         </div>
     </div>
 
@@ -126,10 +136,10 @@
             const applyFilters = () => {
                 const keyword = document.getElementById('searchInput').value.toLowerCase();
                 const jenis = document.getElementById('filter_jenis').value;
-                
+
                 const filtered = dataList.filter(s => {
-                    const matchKeyword = s.nama_siswa?.toLowerCase().includes(keyword) || 
-                                        s.nomor_surat?.toLowerCase().includes(keyword);
+                    const matchKeyword = s.nama_siswa?.toLowerCase().includes(keyword) ||
+                        s.nomor_surat?.toLowerCase().includes(keyword);
                     const matchJenis = !jenis || s.jenis_surat === jenis;
                     return matchKeyword && matchJenis;
                 });
@@ -189,13 +199,6 @@
                             </div>
                         </div>
                     </td>
-                    <td class="py-5 px-6">
-                        <div class="flex items-center justify-center gap-2">
-                            <button onclick="window.printSurat(${s.id})" title="Cetak Ulang / Download" class="w-full py-2.5 flex items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors shadow-sm shadow-emerald-200/20">
-                                <i class="fas fa-print mr-2"></i> Cetak Ulang
-                            </button>
-                        </div>
-                    </td>
                 </tr>
             `).join('');
         }
@@ -205,7 +208,7 @@
             return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
         }
 
-        window.printSurat = function(id) {
+        window.printSurat = function (id) {
             const surat = dataList.find(s => s.id == id);
             if (!surat) return;
 
@@ -231,4 +234,5 @@
         }
     </script>
 </body>
+
 </html>

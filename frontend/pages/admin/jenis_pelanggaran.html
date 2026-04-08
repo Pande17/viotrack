@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jenis Pelanggaran - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Jenis Pelanggaran - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,7 +20,7 @@
 
         <div class="flex-1 overflow-y-auto p-8 relative">
             <div
-                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#054030]/5 to-transparent pointer-events-none -z-10">
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-blue-900/5 to-transparent pointer-events-none -z-10">
             </div>
 
             <div class="max-w-7xl mx-auto space-y-8">
@@ -32,7 +32,7 @@
                         </p>
                     </div>
                     <button onclick="window.openModal('add')"
-                        class="bg-[#054030] hover:bg-[#032e22] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
+                        class="bg-[#1e3a8a] hover:bg-[#1e40af] text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-sm">
                         <i class="fas fa-plus"></i> Tambah Jenis Pelanggaran
                     </button>
                 </div>
@@ -44,21 +44,33 @@
                         <div class="flex flex-wrap gap-3 w-full xl:w-auto">
                             <!-- Sort Poin -->
                             <div class="relative filter-dropdown" data-type="single" id="sort_poin_dropdown">
-                                <div class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-amber-500 hover:text-amber-600 transition-all dropdown-toggle shadow-sm w-[210px]">
-                                    <span id="sort_poin_label"><i class="fas fa-arrow-up-short-wide mr-1.5 text-[11px]"></i>Poin Terkecil</span>
-                                    <i class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
+                                <div
+                                    class="cursor-pointer px-4 py-2.5 bg-white border border-gray-200 rounded-full flex gap-3 items-center text-[13px] font-bold text-gray-600 hover:border-amber-500 hover:text-amber-600 transition-all dropdown-toggle shadow-sm w-[210px]">
+                                    <span id="sort_poin_label"><i
+                                            class="fas fa-arrow-up-short-wide mr-1.5 text-[11px]"></i>Poin
+                                        Terkecil</span>
+                                    <i
+                                        class="fas fa-chevron-down text-[10px] transition-transform duration-200 dropdown-icon ml-auto"></i>
                                 </div>
-                                <div class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-52 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
-                                    <div class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">URUT POIN</div>
-                                    <div id="sort_poin_asc" class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors bg-amber-50 text-amber-600" onclick="setSortPoin('asc')">
+                                <div
+                                    class="dropdown-menu hidden absolute left-0 top-[calc(100%+8px)] w-52 bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 py-2 z-[100] transform opacity-0 -translate-y-2 transition-all duration-200">
+                                    <div
+                                        class="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">
+                                        URUT POIN</div>
+                                    <div id="sort_poin_asc"
+                                        class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors bg-amber-50 text-amber-600"
+                                        onclick="setSortPoin('asc')">
                                         <i class="fas fa-arrow-up-short-wide text-[11px]"></i>
                                         <span class="text-[13px] font-bold">Poin Terkecil</span>
                                         <i class="fas fa-check ml-auto text-[10px] check-poin-asc"></i>
                                     </div>
-                                    <div id="sort_poin_desc" class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors text-gray-700" onclick="setSortPoin('desc')">
+                                    <div id="sort_poin_desc"
+                                        class="sort-poin-opt flex items-center gap-3 px-4 py-2 hover:bg-amber-50 hover:text-amber-600 cursor-pointer select-none transition-colors text-gray-700"
+                                        onclick="setSortPoin('desc')">
                                         <i class="fas fa-arrow-down-short-wide text-[11px]"></i>
                                         <span class="text-[13px] font-bold">Poin Terbanyak</span>
-                                        <i class="fas fa-check ml-auto text-[10px] check-poin-desc" style="display:none"></i>
+                                        <i class="fas fa-check ml-auto text-[10px] check-poin-desc"
+                                            style="display:none"></i>
                                     </div>
                                 </div>
                             </div>
@@ -92,7 +104,7 @@
                         <tbody id="tableBody" class="divide-y divide-gray-50">
                             <tr>
                                 <td colspan="5" class="py-12 text-center text-gray-400">
-                                    <i class="fas fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
+                                    <i class="fas fa-spinner fa-spin text-3xl mb-3 text-blue-600"></i>
                                     <p class="text-sm font-medium">Memuat data...</p>
                                 </td>
                             </tr>
@@ -100,6 +112,7 @@
                     </table>
                 </div>
             </div>
+
         </div>
     </main>
 
@@ -114,7 +127,7 @@
             <div
                 class="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-white sticky top-0 z-10 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
+                    <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                         <i class="fas fa-exclamation-triangle text-lg"></i>
                     </div>
                     <div>
@@ -141,9 +154,9 @@
                             Pelanggaran</label>
                         <div class="relative group">
                             <i
-                                class="fas fa-hashtag absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-emerald-600 transition-colors"></i>
+                                class="fas fa-hashtag absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-blue-600 transition-colors"></i>
                             <input type="text" id="form_kode" placeholder="Contoh: SS"
-                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -154,9 +167,9 @@
                             Pelanggaran</label>
                         <div class="relative group">
                             <i
-                                class="fas fa-file-alt absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-emerald-600 transition-colors"></i>
+                                class="fas fa-file-alt absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-blue-600 transition-colors"></i>
                             <input type="text" id="form_nama" placeholder="Nama jenis pelanggaran"
-                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                     </div>
 
@@ -167,9 +180,9 @@
                             Pelanggaran</label>
                         <div class="relative group">
                             <i
-                                class="fas fa-star absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-emerald-600 transition-colors"></i>
+                                class="fas fa-star absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[13px] group-focus-within:text-blue-600 transition-colors"></i>
                             <input type="number" id="form_poin" placeholder="Contoh: 5" min="1" max="100"
-                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
+                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all text-[13px] font-bold text-gray-700 placeholder-gray-300">
                         </div>
                         <p class="text-[11px] text-gray-400 mt-1.5 ml-1">Rentang poin: 1 – 100</p>
                     </div>
@@ -182,7 +195,7 @@
                 <button type="button" onclick="closeModal()"
                     class="px-6 py-2.5 font-black text-gray-400 hover:text-gray-600 rounded-xl transition-all text-xs">Batal</button>
                 <button id="submitBtn" type="button" onclick="submitForm()"
-                    class="w-full sm:w-auto px-8 py-3.5 font-black text-white bg-[#054030] hover:bg-[#0a6148] rounded-2xl transition-all text-xs uppercase tracking-widest shadow-xl shadow-emerald-900/20 active:scale-95 flex items-center justify-center gap-2">
+                    class="w-full sm:w-auto px-8 py-3.5 font-black text-white bg-[#1e3a8a] hover:bg-[#1e40af] rounded-2xl transition-all text-xs uppercase tracking-widest shadow-xl shadow-blue-900/20 active:scale-95 flex items-center justify-center gap-2">
                     <i class="fas fa-save"></i> Simpan
                 </button>
             </div>
@@ -201,7 +214,8 @@
                 <i id="confirmIcon" class="fas fa-trash-alt text-red-500 text-[32px]"></i>
             </div>
             <h3 id="confirmTitle" class="text-[19px] font-black text-gray-900 mb-2 tracking-tight">Hapus Data?</h3>
-            <p id="confirmMessage" class="text-[12px] font-medium text-gray-500 leading-relaxed mb-6 px-2">Data jenis pelanggaran yang
+            <p id="confirmMessage" class="text-[12px] font-medium text-gray-500 leading-relaxed mb-6 px-2">Data jenis
+                pelanggaran yang
                 dihapus tidak dapat dikembalikan.</p>
             <div class="w-full flex flex-col gap-0 mt-1 pb-1">
                 <button type="button" id="confirmActionBtn" onclick="executeConfirm()"
@@ -268,8 +282,8 @@
             const msgEl = document.getElementById('toastMessage');
 
             if (isSuccess) {
-                iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-50';
-                icon.className = 'fas fa-check text-lg text-emerald-500';
+                iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-blue-50';
+                icon.className = 'fas fa-check text-lg text-blue-500';
             } else {
                 iconContainer.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-50';
                 icon.className = 'fas fa-times text-lg text-red-500';
@@ -310,7 +324,7 @@
                 <tr class="hover:bg-gray-50/50 transition-colors group">
                     <td class="py-4 px-6 text-center text-[13px] font-bold text-gray-400">${i + 1}</td>
                     <td class="py-4 px-6">
-                        <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-[#054030] rounded-lg text-[12px] font-black border border-emerald-100">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-[12px] font-black border border-blue-100">
                             ${item.kode_pelanggaran || '-'}
                         </span>
                     </td>
@@ -466,9 +480,9 @@
             if (action === 'create') {
                 titleEl.textContent = 'Tambah Jenis Pelanggaran';
                 msgEl.textContent = 'Apakah Anda yakin ingin menambahkan jenis pelanggaran baru ini?';
-                iconWrapper.className = 'w-20 h-20 rounded-[28px] border-[3px] border-emerald-500 bg-white flex items-center justify-center mb-5 shrink-0 shadow-sm';
-                iconEl.className = 'fas fa-plus text-emerald-500 text-[32px]';
-                btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-sm rounded-2xl font-extrabold text-emerald-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-gray-100 active:scale-95 mb-3';
+                iconWrapper.className = 'w-20 h-20 rounded-[28px] border-[3px] border-blue-500 bg-white flex items-center justify-center mb-5 shrink-0 shadow-sm';
+                iconEl.className = 'fas fa-plus text-blue-500 text-[32px]';
+                btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-sm rounded-2xl font-extrabold text-blue-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-gray-100 active:scale-95 mb-3';
                 btn.textContent = 'SIMPAN';
             } else if (action === 'edit') {
                 titleEl.textContent = 'Simpan Perubahan';
@@ -485,7 +499,7 @@
                 btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-sm rounded-2xl font-extrabold text-red-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-gray-100 active:scale-95 mb-3';
                 btn.textContent = 'HAPUS';
             }
-            closeModal();
+            // closeModal(); // Maintain form modal during confirmation phase
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => { content.classList.remove('scale-90', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
@@ -500,12 +514,14 @@
                     const res = await postAPI('/jenis-pelanggaran', payload, { skipErrorRedirect: true });
                     if (res && (res.status === 200 || res.status === 201)) {
                         showToast('Berhasil', 'Jenis pelanggaran ditambahkan.', true);
+                        closeModal();
                         await loadData();
                     } else { showToast('Gagal', res?.message || 'Terjadi kesalahan.', false); }
                 } else if (type === 'edit') {
                     const res = await putAPI(`/jenis-pelanggaran/${id}`, payload, { skipErrorRedirect: true });
                     if (res && (res.status === 200 || res.status === 201)) {
                         showToast('Berhasil', 'Data berhasil diperbarui.', true);
+                        closeModal();
                         await loadData();
                     } else { showToast('Gagal', res?.message || 'Terjadi kesalahan.', false); }
                 } else if (type === 'delete') {
@@ -544,7 +560,7 @@
                 toggle.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const isOpen = !menu.classList.contains('hidden');
-                    
+
                     // Close others
                     document.querySelectorAll('.filter-dropdown .dropdown-menu').forEach(m => {
                         if (m === menu) return;

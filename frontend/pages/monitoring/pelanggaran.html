@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pelanggaran - VioPoints</title>
-    <link rel="icon" type="image/png" href="../../assets/img/viopoints.png">
+    <title>Data Pelanggaran - VioTrack</title>
+    <link rel="icon" type="image/png" href="../../assets/img/viotrack.png">
     <link href="../../src/output.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -248,6 +248,7 @@
                     </table>
                 </div>
             </div>
+
         </div>
     </main>
 
@@ -308,7 +309,8 @@
                                             class="w-full pl-11 pr-4 py-3 bg-white border border-gray-200 rounded-2xl text-[13px] font-bold text-gray-700 placeholder-gray-300 outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 transition-all">
                                     </div>
                                 </div>
-                                <div id="siswa_options_list" class="overflow-y-auto custom-scrollbar max-h-[250px] divide-y divide-gray-50">
+                                <div id="siswa_options_list"
+                                    class="overflow-y-auto custom-scrollbar max-h-[250px] divide-y divide-gray-50">
                                     <!-- populated by JS -->
                                 </div>
                             </div>
@@ -785,6 +787,14 @@
                 const res = await getAPI('/kelas', { skipErrorRedirect: true });
                 if (res && res.status === 200) {
                     dataKelas = res.data || [];
+
+                    // Natural sort by name
+                    dataKelas.sort((a, b) => {
+                        const nameA = a.kelas_nama || a.kelas || '';
+                        const nameB = b.kelas_nama || b.kelas || '';
+                        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+                    });
+
                     const container = document.getElementById('filter_kelas_options');
 
                     // Group by tingkat for section headers
@@ -1024,7 +1034,7 @@
             // Reset search
             const siswaSearch = document.getElementById('siswa_search_input');
             if (siswaSearch) { siswaSearch.value = ''; document.querySelectorAll('#siswa_options_list .dropdown-item').forEach(el => el.style.display = ''); }
-            
+
             const submitBtn = document.getElementById('submitBtn');
             const cancelBtn = document.querySelector('button[onclick="closeModal()"]');
             const dropdownSiswa = document.getElementById('dropdown_siswa');
@@ -1125,7 +1135,7 @@
                 btn.className = 'w-full py-3.5 bg-white border border-gray-100 hover:bg-gray-50 shadow-sm rounded-2xl font-extrabold text-red-600 text-[11px] uppercase tracking-widest transition-all focus:ring-4 focus:ring-gray-100 active:scale-95 mb-3';
                 btn.textContent = 'HAPUS';
             }
-            closeModal();
+            // closeModal(); // Maintain form modal during confirmation phase
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => { content.classList.remove('scale-90', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
@@ -1140,12 +1150,14 @@
                     const res = await postAPI('/pelanggaran', payload, { skipErrorRedirect: true });
                     if (res && (res.status === 200 || res.status === 201)) {
                         showToast('Berhasil', 'Pelanggaran berhasil ditambahkan.', true);
+                        closeModal();
                         await loadData();
                     } else { showToast('Gagal', res?.message || 'Terjadi kesalahan.', false); }
                 } else if (type === 'edit') {
                     const res = await putAPI(`/pelanggaran/${id}`, payload, { skipErrorRedirect: true });
                     if (res && (res.status === 200 || res.status === 201)) {
                         showToast('Berhasil', 'Data berhasil diperbarui.', true);
+                        closeModal();
                         await loadData();
                     } else { showToast('Gagal', res?.message || 'Terjadi kesalahan.', false); }
                 } else if (type === 'delete') {

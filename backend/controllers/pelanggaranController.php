@@ -16,6 +16,8 @@ class PelanggaranController
     {
         if ($_SERVER['REQUEST_METHOD'] == 'GET') {
             $id = isset($_GET['id']) ? $_GET['id'] : null;
+            $id_siswa = isset($_GET['id_siswa']) ? $_GET['id_siswa'] : null;
+
             if ($id) {
                 $pelanggaran = $this->model->getPelanggaranById($id);
                 if ($pelanggaran) {
@@ -24,6 +26,10 @@ class PelanggaranController
                 else {
                     NotFound(null, "Pelanggaran dengan ID $id tidak ditemukan");
                 }
+            }
+            elseif ($id_siswa) {
+                $pelanggaran = $this->model->getPelanggaranBySiswaId($id_siswa);
+                Success($pelanggaran, "Data pelanggaran untuk siswa ID $id_siswa berhasil diambil");
             }
             else {
                 $pelanggaran = $this->model->getAllPelanggaran();
